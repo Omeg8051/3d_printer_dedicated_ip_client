@@ -237,7 +237,7 @@ extern int main(int argc, char const *argv[])
 					pipe_stat = 0;
 					break;
 				} else if(cmd_buffer[cmd_ptr][0] == '?'){
-					printf("\r\n==================================\r\n -\t<any Gcode Mcode command>\r\n -\tP <file name>: M32 <file name>\r\n -\t#|Q: exit program\r\n -\tL: M20\r\n -\tS: report print status\r\n -\t?: print help\r\n"); fflush(stdout);
+					printf("\r\n==================================\r\n -\t<any Gcode Mcode command>\r\n -\tP <file name>: M32 <file name>\r\n -\t#|Q: exit program\r\n -\tL: M20\r\n -\tS: report print status\r\n -\tT: report print time\r\n -\tN: report nozzle temp\r\n -\t?: print help\r\n"); fflush(stdout);
 					cmd_ptr = (cmd_ptr + 1) & CMD_HIST_LEN_MASK;
 					write(1,"\r>",2);
 					cmd_cursor = 0;
