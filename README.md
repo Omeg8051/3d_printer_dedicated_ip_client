@@ -17,4 +17,5 @@ There is an in-app manual to help you.
 The app will pass through all the G code and M code command directly to the printer.
 
 
-Have fun~ Or not?
+Have fun~
+perhaps...
