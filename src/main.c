@@ -188,7 +188,7 @@ extern int main(int argc, char const *argv[])
 	char_term.c_lflag &= ~(ICANON | ECHO);
 	tcsetattr(0,TCSANOW,&char_term);
 
-	printf("\r\n==================================\r\n -\t<any Gcode Mcode command>\r\n -\tP <file name>: M32 <file name>\r\n -\t#|Q: exit program\r\n -\tL: M20\r\n -\tS: report print status\r\n -\t?: print help\r\n"); fflush(stdout);
+	printf("\r\n==================================\r\n -\t<any Gcode Mcode command>\r\n -\tP <file name>: M32 <file name>\r\n -\t#|Q: exit program\r\n -\tL: M20\r\n -\tS: report print status\r\n -\tT: report print time\r\n -\tN: report nozzle temp\r\n -\t?: print help\r\n"); fflush(stdout);
 	
 				//main system loop
 	while(pipe_stat){
@@ -219,6 +219,16 @@ extern int main(int argc, char const *argv[])
 				} else if(cmd_buffer[cmd_ptr][0] == 'S'){
 					cmd_cursor = 3;
 					strncpy(cmd_buffer[cmd_ptr],"M27",CMD_MAX_LEN-1);
+					write(1,"\r>",2);
+					write(1,cmd_buffer[cmd_ptr],cmd_cursor);
+				} else if(cmd_buffer[cmd_ptr][0] == 'T'){
+					cmd_cursor = 3;
+					strncpy(cmd_buffer[cmd_ptr],"M31",CMD_MAX_LEN-1);
+					write(1,"\r>",2);
+					write(1,cmd_buffer[cmd_ptr],cmd_cursor);
+				} else if(cmd_buffer[cmd_ptr][0] == 'N'){
+					cmd_cursor = 4;
+					strncpy(cmd_buffer[cmd_ptr],"M105",CMD_MAX_LEN-1);
 					write(1,"\r>",2);
 					write(1,cmd_buffer[cmd_ptr],cmd_cursor);
 				} else if(cmd_buffer[cmd_ptr][0] == '#' || cmd_buffer[cmd_ptr][0] == 'Q'){
